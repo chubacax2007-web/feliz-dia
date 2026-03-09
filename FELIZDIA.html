@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Feliz Día de la Mujer</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+background:linear-gradient(135deg,#ff8ecf,#ffc4e3,#ffd6f0);
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+}
+
+/* texto */
+
+h1{
+color:white;
+font-size:70px;
+text-align:center;
+text-shadow:0 0 20px white,0 0 40px pink;
+animation: latido 2s infinite;
+}
+
+@keyframes latido{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+
+}
+
+/* corazones */
+
+.corazon{
+
+position:absolute;
+color:red;
+font-size:30px;
+animation: flotar linear infinite;
+
+}
+
+@keyframes flotar{
+
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+
+}
+
+#mensaje{
+position:absolute;
+bottom:40px;
+font-size:22px;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>💜 Feliz Día de la Mujer 💜</h1>
+<div id="mensaje">Haz clic para escuchar la música 🎵</div>
+
+<audio id="musica" loop>
+<source src="love_like_you.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* reproducir musica */
+
+document.body.addEventListener("click",function(){
+
+document.getElementById("musica").play();
+document.getElementById("mensaje").style.display="none";
+
+});
+
+/* crear corazones */
+
+function crearCorazon(){
+
+const c=document.createElement("div");
+
+c.className="corazon";
+c.innerHTML="❤";
+
+c.style.left=Math.random()*100+"vw";
+c.style.fontSize=(Math.random()*30+20)+"px";
+c.style.animationDuration=(Math.random()*5+5)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{c.remove();},8000);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+
+</html>
